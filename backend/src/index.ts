@@ -4,14 +4,14 @@ import { Hono } from "hono";
 import { initBot } from "./bot/index.js";
 import routes from "./routes/v1.js";
 import errorHandler from "./middleware/error.middleware.js";
-// import db from "./lib/database/db.js";
+import db from "./lib/database/db.js";
 import configCors from "./middleware/cors.middleware.js";
 import { auth } from "./lib/better-auth/auth.js";
 import addSession from "./middleware/session.middleware.js";
 import sessionValidator from "./middleware/unauthorized-access.middleware.js";
-// import { Server as HttpServer } from "http";
-// import { Server } from "socket.io";
-import { CLIENT_DOMAIN, PORT } from "./lib/env.js";
+
+import { PORT } from "./lib/env.js";
+import { setupSocketIO } from "./lib/socket/index.js";
 
 const app = new Hono();
 
@@ -39,7 +39,7 @@ app.use(sessionValidator);
 app.onError(errorHandler);
 
 // Database
-// db();
+db();
 
 // Auth Route
 app.on(["POST", "GET"], "/api/auth/**", (c) => {
@@ -55,7 +55,7 @@ app.route("/api", routes);
 // Telegram Bot
 initBot();
 
-serve(
+const server = serve(
   {
     fetch: app.fetch,
     port: PORT,
@@ -64,3 +64,7 @@ serve(
     console.log(`Server is running on port ${info.port}`);
   },
 );
+
+const io = setupSocketIO(server);
+
+export { io };

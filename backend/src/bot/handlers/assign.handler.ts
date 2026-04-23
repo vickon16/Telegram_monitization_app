@@ -1,4 +1,4 @@
-// import { io } from "../../index.js";
+import { io } from "../../index.js";
 import client from "../../lib/better-auth/db.js";
 import { Group } from "../../lib/database/model/group.model.js";
 import bot from "../../lib/telegram/config.js";
@@ -97,7 +97,7 @@ export const assignGroup = () => {
         bot.sendMessage(groupId, successResponse, { parse_mode: "Markdown" });
 
         // Emit real-time update to connected clients
-        // io.to(userId).emit("group-assigned", newGroup);
+        io.to(userId).emit("group-assigned", newGroup);
 
         return;
       }

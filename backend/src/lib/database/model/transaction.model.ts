@@ -2,7 +2,7 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 import { ObjectId } from "mongodb";
 
 export interface ITransaction {
-  _id: string;
+  _id: ObjectId;
   status: string;
   anonymous_key: string;
   currency_code: string;

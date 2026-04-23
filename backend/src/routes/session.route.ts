@@ -7,7 +7,7 @@ sessionRoute.get("/session", async (c) => {
   const session = c.get("session");
   const user = c.get("user");
 
-  if (!user) return c.json(null, 401);
+  if (!user) return c.json({ session, user }, 401);
 
   return c.json(
     {

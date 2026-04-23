@@ -2,12 +2,12 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 import { ObjectId } from "mongodb";
 
 export interface ICustomer {
-  _id: string;
+  _id: ObjectId;
   name: string;
   anonymous_key: string;
   email: string;
-  subscription: string | mongoose.Schema.Types.ObjectId;
-  owner: string | mongoose.Schema.Types.ObjectId;
+  subscription: ObjectId;
+  owner: ObjectId;
   createdAt: Date;
   updatedAt: Date;
 }
